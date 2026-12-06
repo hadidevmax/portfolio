@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@theme{--color-ivory:#faf5ec;--color-cream:#f1e7d3;--color-sage:#8da488;--color-rose:#c88f96;--color-burgundy:#6e1f33;--color-ink:#2e1f23;
+--font-serif:"Cormorant Garamond",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif}
+body{font-family:var(--font-sans);color:var(--color-ink);background:radial-gradient(1200px 600px at 85% -10%,#e9d3d3 0,transparent 60%),radial-gradient(900px 500px at -10% 40%,#dfe7d8 0,transparent 60%),var(--color-ivory);min-height:100vh}
+h1,h2,h3{font-family:var(--font-serif);letter-spacing:-.01em}
+.card{@apply rounded-[2rem] bg-white/60 p-6 backdrop-blur border border-white/80 shadow-[0_18px_50px_-24px_rgba(110,31,51,.35)]}
+.btn{@apply cursor-pointer rounded-full bg-burgundy px-5 py-2.5 text-sm font-medium text-ivory transition hover:bg-burgundy/85 disabled:opacity-40}
+.btn2{@apply cursor-pointer rounded-full border border-burgundy/30 px-4 py-2 text-sm text-burgundy transition hover:bg-burgundy/10}
+.inp{@apply w-full rounded-2xl border border-burgundy/15 bg-ivory/80 px-4 py-2.5 text-sm outline-none focus:border-burgundy/50}
+.chip{@apply cursor-pointer rounded-full px-4 py-1.5 text-sm transition}
+:focus-visible{outline:2px solid var(--color-burgundy);outline-offset:3px}

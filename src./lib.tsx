@@ -1,0 +1,21 @@
+import {useEffect,useState} from 'react';
+export function useLocal<T>(k:string,d:T){const [v,s]=useState<T>(()=>{try{const r=localStorage.getItem('hjm:'+k);return r?JSON.parse(r) as T:d}catch{return d}});
+useEffect(()=>{try{localStorage.setItem('hjm:'+k,JSON.stringify(v))}catch{/* storage unavailable */}},[k,v]);return [v,s] as const}
+export const SUBJ=['Anatomy','Physiology','Pathology','Pharmacology'] as const;export type Subj=typeof SUBJ[number];
+export const CARDS:{id:number;s:Subj;q:string;a:string}[]=[
+{id:1,s:'Anatomy',q:'Which nerve runs behind the medial epicondyle of the humerus?',a:'The ulnar nerve, the "funny bone".'},
+{id:2,s:'Anatomy',q:'Name the four chambers of the heart.',a:'Right atrium, right ventricle, left atrium, left ventricle.'},
+{id:3,s:'Physiology',q:'State Starling’s law of the heart.',a:'More end-diastolic stretch of the ventricle gives a stronger contraction.'},
+{id:4,s:'Physiology',q:'Which hormone lowers blood glucose?',a:'Insulin, from pancreatic β-cells.'},
+{id:5,s:'Pathology',q:'What is Virchow’s triad?',a:'Stasis, endothelial injury and hypercoagulability.'},
+{id:6,s:'Pathology',q:'Which cell is the hallmark of Hodgkin lymphoma?',a:'The Reed–Sternberg cell.'},
+{id:7,s:'Pharmacology',q:'How does aspirin work?',a:'Irreversible COX inhibition, lowering thromboxane A2 and prostaglandins.'},
+{id:8,s:'Pharmacology',q:'What is the antidote for paracetamol overdose?',a:'N-acetylcysteine.'}];
+export const TERMS:[string,string][]=[['Angina','Chest pain from reduced blood flow to the heart muscle.'],['Bradycardia','A resting heart rate below 60 beats per minute.'],['Dyspnoea','Difficulty or laboured breathing.'],['Ischaemia','Inadequate blood supply to a tissue.'],['Hepatomegaly','Enlargement of the liver.'],['Nephrolithiasis','Formation of kidney stones.'],['Pharmacokinetics','What the body does to a drug: absorption, distribution, metabolism, excretion.'],['Syncope','A brief loss of consciousness from reduced blood flow to the brain.']];
+export const QUIZ:{s:Subj;q:string;o:string[];a:number;why:string}[]=[
+{s:'Anatomy',q:'Which artery supplies the SA node in most people?',o:['Left anterior descending','Right coronary artery','Left circumflex','Posterior descending'],a:1,why:'The right coronary artery supplies the SA node in about 60% of people, so inferior MI can cause bradycardia.'},
+{s:'Physiology',q:'Which ion influx drives the upstroke of a neuronal action potential?',o:['Potassium','Chloride','Sodium','Calcium'],a:2,why:'Voltage-gated Na⁺ channels open at threshold, and Na⁺ rushes in to depolarise the cell.'},
+{s:'Pathology',q:'Which cell predominates in acute inflammation?',o:['Neutrophil','Lymphocyte','Plasma cell','Macrophage'],a:0,why:'Neutrophils arrive first, within hours. Macrophages and lymphocytes dominate chronic inflammation.'},
+{s:'Pharmacology',q:'Which drug class do names ending in "-olol" belong to?',o:['ACE inhibitors','Statins','Calcium channel blockers','Beta-blockers'],a:3,why:'Metoprolol, atenolol and propranolol are β-adrenergic antagonists.'}];
+export const ORGANS=[['Heart','Circulatory','A four-chambered muscular pump, beating about 100,000 times a day. Valves keep blood moving one way: from the body to the lungs and back out again.'],['Brain','Nervous','Roughly 86 billion neurons coordinate movement, memory, emotion and every reflex. It uses about 20% of the body’s energy.'],['Lungs','Respiratory','Around 300 million alveoli give a surface area close to a tennis court, where oxygen enters the blood and carbon dioxide leaves.'],['Kidneys','Urinary','Each kidney holds about a million nephrons that filter blood, balance fluids and electrolytes, and help control blood pressure.'],['Liver','Digestive','The body’s chemical works: it makes bile and clotting factors, stores glycogen and clears drugs and toxins.'],['Eye','Sensory','Light is focused by the cornea and lens onto the retina, where rods and cones turn it into signals for the optic nerve.']] as const;
+export const QUOTES=['Wherever the art of medicine is loved, there is also a love of humanity.','Slow progress is still progress. Today’s page counts.','You are becoming the person someone will be relieved to see walk in.','Be kind to the student you are while you become the doctor you will be.','Every expert was once a student who refused to quit.'];
