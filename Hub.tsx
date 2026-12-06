@@ -1,0 +1,22 @@
+import {useState} from 'react';import {motion} from 'framer-motion';import {CARDS,TERMS,QUIZ,SUBJ,useLocal,type Subj} from '../lib';
+type Tab='Flashcards'|'Dictionary'|'Quiz';
+export default function Hub(){const [tab,setTab]=useState<Tab>('Flashcards');const [sub,setSub]=useState<Subj|'All'>('All');
+ return <section><h2 className="text-5xl text-burgundy">Medical Knowledge Hub</h2>
+  <div className="mt-5 flex flex-wrap gap-2" role="tablist">{(['Flashcards','Dictionary','Quiz'] as Tab[]).map(t=><button key={t} role="tab" aria-selected={tab===t} onClick={()=>setTab(t)} className={`chip ${tab===t?'bg-burgundy text-ivory':'bg-burgundy/10'}`}>{t}</button>)}</div>
+  {tab!=='Dictionary'&&<div className="mt-3 flex flex-wrap gap-2">{(['All',...SUBJ] as const).map(s=><button key={s} onClick={()=>setSub(s)} className={`chip ${sub===s?'bg-sage text-white':'bg-sage/20'}`}>{s}</button>)}</div>}
+  <div className="mt-6">{tab==='Flashcards'?<Cards key={sub} sub={sub}/>:tab==='Dictionary'?<Dict/>:<Quiz key={sub} sub={sub}/>}</div></section>}
+function Cards({sub}:{sub:Subj|'All'}){const list=CARDS.filter(c=>sub==='All'||c.s===sub);const [i,setI]=useState(0);const [flip,setFlip]=useState(false);const [known,setKnown]=useLocal<number[]>('known',[]);const c=list[i];
+ const next=()=>{setFlip(false);setI((i+1)%list.length)};
+ return <div className="mx-auto max-w-xl"><button onClick={()=>setFlip(!flip)} className="block h-64 w-full cursor-pointer [perspective:1200px]" aria-label="Flip card"><motion.div animate={{rotateY:flip?180:0}} transition={{duration:.5}} className="relative h-full w-full [transform-style:preserve-3d]">
+   <div className="card absolute inset-0 grid place-items-center text-center [backface-visibility:hidden]"><div><p className="text-sm text-sage">{c.s}</p><p className="mt-2 font-serif text-3xl">{c.q}</p></div></div>
+   <div className="absolute inset-0 grid place-items-center rounded-[2rem] bg-burgundy p-6 text-center text-ivory [backface-visibility:hidden] [transform:rotateY(180deg)]"><p className="font-serif text-3xl">{c.a}</p></div></motion.div></button>
+  <div className="mt-4 flex items-center justify-between"><span className="text-sm text-ink/60">Card {i+1} of {list.length} · {known.length} learned</span><div className="flex gap-2">
+   <button className="btn2" onClick={()=>{setKnown(k=>k.includes(c.id)?k:[...k,c.id]);next()}}>I know this</button><button className="btn" onClick={next}>Next</button></div></div></div>}
+function Dict(){const [q,setQ]=useState('');const r=TERMS.filter(([t,d])=>(t+d).toLowerCase().includes(q.toLowerCase()));
+ return <div><input className="inp max-w-md" aria-label="Search terms" placeholder="Search medical terms" value={q} onChange={e=>setQ(e.target.value)}/><dl className="mt-5 grid gap-3 sm:grid-cols-2">{r.map(([t,d])=><div key={t} className="card !p-5"><dt className="font-serif text-2xl text-burgundy">{t}</dt><dd className="text-sm text-ink/75">{d}</dd></div>)}{!r.length&&<p>No terms match yet. Try a shorter word.</p>}</dl></div>}
+function Quiz({sub}:{sub:Subj|'All'}){const qs=QUIZ.filter(x=>sub==='All'||x.s===sub);const [i,setI]=useState(0);const [pick,setPick]=useState<number|null>(null);const [score,setScore]=useState(0);const [best,setBest]=useLocal('best',0);
+ if(i>=qs.length){const b=Math.max(best,score);return <div className="card mx-auto max-w-xl text-center"><h3 className="text-4xl">You scored {score} of {qs.length}</h3><p className="mt-2">Best so far: {b}</p><button className="btn mt-5" onClick={()=>{setBest(b);setI(0);setScore(0);setPick(null)}}>Try again</button></div>}
+ const q=qs[i];
+ return <div className="card mx-auto max-w-xl"><p className="text-sm text-sage">{q.s} · Question {i+1} of {qs.length} · Score {score}</p><h3 className="mt-2 text-3xl">{q.q}</h3>
+  <div className="mt-4 grid gap-2">{q.o.map((o,j)=><button key={o} disabled={pick!==null} onClick={()=>{setPick(j);if(j===q.a)setScore(score+1)}} className={`cursor-pointer rounded-2xl border px-4 py-3 text-left transition ${pick===null?'border-burgundy/20 hover:bg-burgundy/10':j===q.a?'border-sage bg-sage/30':j===pick?'border-rose bg-rose/30':'opacity-60'}`}>{o}</button>)}</div>
+  {pick!==null&&<div className="mt-4"><p className="text-sm leading-relaxed">{pick===q.a?'Correct. ':'Not quite. '}{q.why}</p><button className="btn mt-3" onClick={()=>{setI(i+1);setPick(null)}}>{i+1===qs.length?'See score':'Next question'}</button></div>}</div>}
